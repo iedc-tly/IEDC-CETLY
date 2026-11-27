@@ -17,14 +17,7 @@ const CAMPUS_DATA = {
     code: 'CETLY-AD',
     shortLabel: 'ADMIN',
     tag: 'ADMINISTRATION & CENTRAL OFFICES',
-    description: "The primary nerve center of College of Engineering Thalassery. Houses the Principal's Directorate, Central Administration, Academic Section, Examination Wing, and the Main Boardroom.",
-    facilities: [
-      "Principal's Directorate & Executive Office",
-      'Central Academic & Student Services Desk',
-      'Finance & Examination Control Division',
-      'Executive Conference Hall & Senate Room',
-      'Visitors & Placement Reception Lobby'
-    ],
+    description: "Central administrative block housing the Principal's office, administrative sections, and academic affairs.",
     accentColor: 0xfacc15
   },
   'CS': {
@@ -32,14 +25,7 @@ const CAMPUS_DATA = {
     code: 'CETLY-CS',
     shortLabel: 'CS BLOCK',
     tag: 'DEPT. OF COMPUTER SCIENCE & ENGG',
-    description: 'Premier department dedicated to computing systems, software engineering, cloud architecture, and cutting-edge artificial intelligence research.',
-    facilities: [
-      'Advanced AI & Machine Learning Research Center',
-      'High Performance Cloud & Systems Computing Lab',
-      'Cybersecurity & Network Systems Lab',
-      'Software Engineering & Database Studio',
-      'Smart Interactive Department Seminar Hall'
-    ],
+    description: 'Department of Computer Science and Engineering providing facilities and education in software development, algorithms, database systems, operating systems, and computer networks.',
     accentColor: 0x38bdf8
   },
   'EC': {
@@ -47,14 +33,7 @@ const CAMPUS_DATA = {
     code: 'CETLY-EC',
     shortLabel: 'EC BLOCK',
     tag: 'DEPT. OF ELECTRONICS & COMM.',
-    description: 'Leading facility for VLSI design, wireless communications, embedded microcontrollers, and sensor robotics engineering.',
-    facilities: [
-      'VLSI & Microelectronics Fabrication Lab',
-      'Embedded Systems & Robotics Laboratory',
-      'Digital Signal Processing & Microwave Suite',
-      'IoT Systems & Wireless Sensor Prototyping Bay',
-      'Faculty Research & Project Consultation Rooms'
-    ],
+    description: 'Department of Electronics and Communication Engineering providing facilities and education in electronic circuits, communication systems, signal processing, VLSI design, and embedded systems.',
     accentColor: 0x0ea5e9
   },
   'EEE': {
@@ -62,14 +41,7 @@ const CAMPUS_DATA = {
     code: 'CETLY-EEE',
     shortLabel: 'EEE BLOCK',
     tag: 'DEPT. OF ELECTRICAL & ELECTRONICS',
-    description: 'Center for high-voltage engineering, electric power systems, renewable grid integration, industrial drives, and the college IEDC Innovation Hub.',
-    facilities: [
-      '⚡ IEDC Innovation Hub & Workspace (Ground Wing)',
-      'Heavy Electrical Machines & Drives Lab',
-      'Power Electronics & Electric Vehicles Testbed',
-      'Renewable Energy & Solar Grid Systems Station',
-      'Industrial Control & Automation Suite'
-    ],
+    description: 'Department of Electrical and Electronics Engineering providing facilities and education in electrical machines, power systems, power electronics, and control systems.',
     accentColor: 0xf59e0b
   },
   'IEDC': {
@@ -77,14 +49,7 @@ const CAMPUS_DATA = {
     code: 'CETLY-EEE / IEDC',
     shortLabel: '⚡ IEDC ROOM',
     tag: 'KERALA STARTUP MISSION AFFILIATED',
-    description: 'The Innovation and Entrepreneurship Development Centre (IEDC) at College of Engineering Thalassery is located inside the Electrical Engineering Block. It is the flagship creative workspace, student startup incubator, and maker lab for all CETLY innovators.',
-    facilities: [
-      '⚡ Rapid Prototyping & IoT Electronics Workbench',
-      '💡 Student Startup Workstations & Wi-Fi Incubator',
-      '🤝 KSUM Project Guidance & Founder Mentorship Desk',
-      '🏆 Hackathon & Ideation Team Brainstorming Bay',
-      '📦 Microcontrollers, Sensors & Hardware Kit Library'
-    ],
+    description: 'Innovation and Entrepreneurship Development Centre (IEDC) hub located in the Electrical Block, supporting student innovation, maker activities, and tech startups.',
     accentColor: 0x72b01d,
     isSpecial: true
   },
@@ -93,14 +58,7 @@ const CAMPUS_DATA = {
     code: 'CETLY-CE',
     shortLabel: 'CE BLOCK',
     tag: 'DEPT. OF CIVIL ENGINEERING',
-    description: 'Specializes in structural mechanics, environmental engineering, geotechnical analysis, and modern architectural survey.',
-    facilities: [
-      'Strength of Materials & Concrete Testing Bay',
-      'Geotechnical & Foundation Engineering Lab',
-      'Environmental Engineering & Water Testing Unit',
-      'Advanced Surveying & Total Station Station',
-      'Civil CAD, GIS & Structural Modeling Studio'
-    ],
+    description: 'Department of Civil Engineering providing facilities and education in structural analysis, geotechnical engineering, surveying, and environmental engineering.',
     accentColor: 0xf97316
   },
   'MC': {
@@ -108,29 +66,15 @@ const CAMPUS_DATA = {
     code: 'CETLY-MC',
     shortLabel: 'MECH BLOCK',
     tag: 'DEPT. OF MECHANICAL ENGINEERING',
-    description: 'Hub of manufacturing excellence, thermodynamics, fluid dynamics, robotics, and advanced CNC rapid prototyping.',
-    facilities: [
-      'Central CNC Machine Workshop & Tool Room',
-      'Thermal Engineering & IC Engines Research Cell',
-      'Fluid Mechanics & Hydraulic Machinery Lab',
-      'Metallurgy & Material Science Analysis Lab',
-      'Additive Manufacturing & Rapid Prototyping Studio'
-    ],
+    description: 'Department of Mechanical Engineering providing facilities and education in manufacturing processes, thermodynamics, fluid machinery, and machine design.',
     accentColor: 0xef4444
   },
   'cafeteria': {
-    name: 'Campus Cafeteria & Lounge',
+    name: 'Campus Cafeteria',
     code: 'CETLY-CAFE',
     shortLabel: 'CAFETERIA',
-    tag: 'STUDENT AMENITIES & FOOD COURT',
-    description: 'Vibrant social and dining hub of the college campus serving fresh meals, snacks, and refreshments in a spacious relaxed atmosphere.',
-    facilities: [
-      'Main Dining Hall & Food Counters',
-      'Student Conversation & Breakout Courtyard',
-      'Faculty & Staff Refreshment Section',
-      'Hygienic Modern Kitchen Facility',
-      'Open Outdoor Seating Shaded Patio'
-    ],
+    tag: 'STUDENT AMENITIES',
+    description: 'Campus cafeteria serving meals, snacks, and refreshments.',
     accentColor: 0xf43f5e
   },
   'court': {
@@ -138,14 +82,7 @@ const CAMPUS_DATA = {
     code: 'CETLY-FRAME',
     shortLabel: 'FRAME',
     tag: 'CAMPUS LIFE & STUDENT ACTIVITIES',
-    description: 'The iconic Frame open courtyard and seating arena at CET Thalassery. Central gathering ground for student community events, Hackatly hackathon breakout sessions, cultural meetups, and campus life.',
-    facilities: [
-      'The Frame Open Amphitheatre & Pavilion',
-      'Student Gathering & Discussion Steps',
-      'Hackathon Outdoor Breakout Zone',
-      'Lush Campus Courtyard Walkway',
-      'Cultural & Club Performance Space'
-    ],
+    description: 'Open campus courtyard and seating arena for student gatherings, cultural meetups, and campus life.',
     accentColor: 0x10b981
   }
 };
@@ -874,7 +811,6 @@ function showBuildingDrawer(key, data) {
   const drawerCode = document.getElementById('drawer-code');
   const drawerTag = document.getElementById('drawer-tag');
   const drawerDescription = document.getElementById('drawer-description');
-  const drawerFacilities = document.getElementById('drawer-facilities');
 
   if (!drawer) return;
 
@@ -882,13 +818,6 @@ function showBuildingDrawer(key, data) {
   drawerCode.textContent = `CODE: ${data.code}`;
   drawerTag.textContent = data.tag;
   drawerDescription.textContent = data.description;
-
-  drawerFacilities.innerHTML = '';
-  data.facilities.forEach((f) => {
-    const li = document.createElement('li');
-    li.textContent = f;
-    drawerFacilities.appendChild(li);
-  });
 
   drawer.classList.add('open');
   drawer.setAttribute('aria-hidden', 'false');
