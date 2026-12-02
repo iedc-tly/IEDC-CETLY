@@ -81,13 +81,10 @@
   color: rgba(243, 239, 245, 0.85);
 }
 
-/* Intro layout: copy alongside the form */
+/* Intro layout */
 .contact-intro-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 56px;
-  align-items: start;
-  margin-top: 72px;
+  max-width: 560px;
+  margin: 56px auto 0;
 }
 
 .contact-intro-copy {
@@ -100,7 +97,6 @@
   line-height: 1.8;
   letter-spacing: 0.08em;
   margin-bottom: 26px;
-  max-width: 40ch;
 }
 
 .contact-topics {
@@ -125,152 +121,6 @@
   color: var(--color-green-light);
   font-size: 0.7rem;
   flex-shrink: 0;
-}
-
-/* ==========================================================================
-   CONTACT FORM
-   ========================================================================== */
-
-.contact-form-card {
-  position: relative;
-  background: rgba(13, 10, 11, 0.85);
-  border: var(--border-subtle);
-  backdrop-filter: blur(8px);
-  padding: 34px 32px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-}
-
-.contact-form-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 100%;
-  background: linear-gradient(90deg, var(--color-green-light), var(--color-green-dark));
-}
-
-.contact-form-title {
-  font-size: 0.75rem;
-  color: var(--color-green-light);
-  letter-spacing: 0.15em;
-  margin-bottom: 26px;
-  font-weight: 700;
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.contact-form textarea {
-  resize: vertical;
-  min-height: 110px;
-}
-
-.contact-form input,
-.contact-form textarea {
-  transition: border-color 0.25s ease, background 0.25s ease;
-}
-
-.contact-form input.invalid,
-.contact-form textarea.invalid {
-  border-color: var(--color-light);
-  border-style: dashed;
-}
-
-.contact-field-error {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.62rem;
-  letter-spacing: 0.06em;
-  color: var(--color-light);
-}
-
-.contact-field-error::before {
-  content: "// ";
-  color: var(--color-green-light);
-}
-
-.contact-submit-row {
-  margin-top: 8px;
-}
-
-.contact-submit-row .btn {
-  width: 100%;
-  padding: 13px 18px;
-  font-size: 0.8rem;
-}
-
-/* Success / error states (activated once the backend endpoint is set
-   in CONTACT_CONFIG — contact.js). */
-.contact-view-success,
-.contact-view-error {
-  text-align: center;
-  padding: 26px 6px 10px;
-}
-
-.contact-view-success[hidden],
-.contact-view-error[hidden] {
-  display: none;
-}
-
-.contact-check {
-  width: 74px;
-  height: 74px;
-  margin: 0 auto 24px;
-  border: 2px solid var(--color-green-light);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-green-light);
-  font-size: 2.1rem;
-  line-height: 1;
-  box-shadow: 0 0 34px rgba(114, 176, 29, 0.28);
-  animation: contact-pop 0.45s cubic-bezier(0.16, 0.8, 0.3, 1);
-}
-
-@keyframes contact-pop {
-  from { transform: scale(0.6); opacity: 0; }
-  to   { transform: scale(1);   opacity: 1; }
-}
-
-.contact-error-mark {
-  width: 74px;
-  height: 74px;
-  margin: 0 auto 24px;
-  border: 2px dashed var(--color-gray);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-gray);
-  font-size: 2rem;
-  line-height: 1;
-}
-
-.contact-view-success h3,
-.contact-view-error h3 {
-  font-family: var(--font-sans);
-  font-size: 1.35rem;
-  color: var(--color-light);
-  margin-bottom: 12px;
-}
-
-.contact-view-success p,
-.contact-view-error p {
-  font-size: 0.78rem;
-  color: var(--color-gray);
-  line-height: 1.9;
-  max-width: 44ch;
-  margin: 0 auto 26px;
-}
-
-.contact-view-success p b {
-  color: var(--color-light);
-  font-weight: 700;
 }
 
 /* ==========================================================================
@@ -569,16 +419,6 @@
    ========================================================================== */
 
 @media (max-width: 900px) {
-  .contact-intro-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    margin-top: 56px;
-  }
-
-  .contact-intro-copy {
-    max-width: 560px;
-  }
-
   .contact-info-grid {
     grid-template-columns: 1fr;
   }
@@ -603,14 +443,6 @@
 
   .contact-intro-layout {
     margin-top: 44px;
-  }
-
-  .contact-form-card {
-    padding: 26px 20px;
-  }
-
-  .contact-submit-row .btn {
-    padding: 14px 18px;
   }
 
   .contact-section {

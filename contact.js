@@ -2,9 +2,7 @@
  * IEDC-CETLY Contact — page logic
  * --------------------------------------------------------------------------
  * 1. FAQ accordion (content driven by the FAQ_ITEMS array below).
- * 2. Contact form validation + submission (backend handled separately —
- *    see CONTACT_CONFIG).
- * 3. Shared page chrome (mobile nav drawer + back-to-top), mirroring
+ * 2. Shared page chrome (mobile nav drawer + back-to-top), mirroring
  *    script.js / events.js so this page behaves like the rest of the site.
  */
 
@@ -48,36 +46,6 @@ const FAQ_ITEMS = [
     a: 'For the latest programmes and announcements, visit the Kerala Startup Mission IEDC portal (startupmission.kerala.gov.in/iedc) or the CET Thalassery IEDC page (cethalassery.ac.in/iedc.php). For direct queries, use the contact details on this page.',
   },
 ];
-
-/* ==========================================================================
-   CONTACT FORM CONFIG — the backend is being handled separately.
-   Set `endpoint` to the contact API URL to activate real submission
-   (e.g. 'api/contact'). While it stays empty, the form is validate-only:
-   inputs are checked and errors shown, but nothing is submitted.
-   Expected POST body: JSON { name, email, subject, message }.
-   Success = any 2xx response; anything else surfaces the error state.
-   ========================================================================== */
-const CONTACT_CONFIG = {
-  endpoint: '', // e.g. 'api/contact'
-};
-
-/* ==========================================================================
-   Submission helper — mirrors submitRegistration() in events.js
-   ========================================================================== */
-
-async function submitMessage({ name, email, subject, message }) {
-  const res = await fetch(CONTACT_CONFIG.endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ name, email, subject, message }),
-  });
-  if (!res.ok) {
-    let serverMessage = '';
-    try { serverMessage = (await res.json()).message || ''; } catch (_) { /* non-JSON error body */ }
-    throw new Error(serverMessage || `Message request failed (HTTP ${res.status})`);
-  }
-  try { return await res.json(); } catch (_) { return {}; }
-}
 
 document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------
@@ -181,128 +149,4 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.15 });
 
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-  /* ------------------------------------------------------------------
-   * Contact form — validation + submission
-   * ------------------------------------------------------------------ */
-  const form = document.getElementById('contact-form');
-  if (!form) return;
-
-  const submitBtn = document.getElementById('contact-submit');
-  const viewForm = form;
-  const viewSuccess = document.getElementById('contact-view-success');
-  const viewError = document.getElementById('contact-view-error');
-  const successAgain = document.getElementById('contact-success-again');
-  const errorRetry = document.getElementById('contact-error-retry');
-  const errorMsg = document.getElementById('contact-error-msg');
-
-  const fields = {
-    name: document.getElementById('contact-name'),
-    email: document.getElementById('contact-email'),
-    subject: document.getElementById('contact-subject'),
-    message: document.getElementById('contact-message'),
-  };
-  const errs = {
-    name: document.getElementById('err-name'),
-    email: document.getElementById('err-email'),
-    subject: document.getElementById('err-subject'),
-    message: document.getElementById('err-message'),
-  };
-
-  function clearFieldError(field) {
-    fields[field].classList.remove('invalid');
-    errs[field].textContent = '';
-  }
-
-  function setFieldError(field, message) {
-    fields[field].classList.add('invalid');
-    errs[field].textContent = message;
-    return false;
-  }
-
-  function validate() {
-    let ok = true;
-    const name = fields.name.value.trim();
-    const email = fields.email.value.trim();
-    const subject = fields.subject.value.trim();
-    const message = fields.message.value.trim();
-
-    if (!name) ok = setFieldError('name', 'NAME IS REQUIRED');
-    else clearFieldError('name');
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ok = setFieldError('email', 'ENTER A VALID EMAIL ADDRESS');
-    else clearFieldError('email');
-
-    if (!subject) ok = setFieldError('subject', 'SUBJECT IS REQUIRED');
-    else clearFieldError('subject');
-
-    if (!message) ok = setFieldError('message', 'MESSAGE IS REQUIRED');
-    else clearFieldError('message');
-
-    return ok;
-  }
-
-  function resetToForm() {
-    form.hidden = false;
-    viewSuccess.hidden = true;
-    viewError.hidden = true;
-    form.reset();
-    clearFieldError('name');
-    clearFieldError('email');
-    clearFieldError('subject');
-    clearFieldError('message');
-  }
-
-  function showSuccess() {
-    document.getElementById('contact-success-email').textContent = fields.email.value.trim();
-    form.hidden = true;
-    viewError.hidden = true;
-    viewSuccess.hidden = false;
-    viewSuccess.focus();
-  }
-
-  function showError(message) {
-    errorMsg.textContent = message || 'SOMETHING WENT WRONG. PLEASE TRY AGAIN.';
-    form.hidden = true;
-    viewSuccess.hidden = true;
-    viewError.hidden = false;
-    viewError.focus();
-  }
-
-  // Clear an error as soon as the user starts fixing that field.
-  Object.keys(fields).forEach(field => {
-    fields[field].addEventListener('input', () => {
-      if (fields[field].classList.contains('invalid')) clearFieldError(field);
-    });
-  });
-
-  if (successAgain) successAgain.addEventListener('click', resetToForm);
-  if (errorRetry) errorRetry.addEventListener('click', resetToForm);
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-
-    // Backend not connected yet — the form is validate-only until
-    // CONTACT_CONFIG.endpoint is set. No submission happens here.
-    if (!CONTACT_CONFIG.endpoint) return;
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'SENDING…';
-    try {
-      await submitMessage({
-        name: fields.name.value.trim(),
-        email: fields.email.value.trim(),
-        subject: fields.subject.value.trim(),
-        message: fields.message.value.trim(),
-      });
-      showSuccess();
-    } catch (err) {
-      console.error('Message submission failed:', err);
-      showError(err.message);
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'SEND MESSAGE →';
-    }
-  });
 });
