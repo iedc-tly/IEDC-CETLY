@@ -243,6 +243,8 @@ function initLogbookForm() {
 
     if (!isValid) return;
 
+    // Auto-set entry date and time to the exact moment of submission
+    setCurrentEntryTime();
     const times = updateCalculatedTimes();
 
     const entryRecord = {
