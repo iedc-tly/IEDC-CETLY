@@ -111,7 +111,7 @@ const originalMaterials = new Map();
 let cameraTransition = null;
 
 // Initial overview camera coordinates
-let defaultCamPos = new THREE.Vector3(25, 22, 28);
+let defaultCamPos = new THREE.Vector3(18, 16, 20);
 let defaultTarget = new THREE.Vector3(0, 0, 0);
 
 /* ==========================================================================
@@ -168,7 +168,7 @@ function initThree() {
   // Camera
   const aspect = container.clientWidth / container.clientHeight;
   camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 1000);
-  camera.position.set(25, 22, 28);
+  camera.position.set(18, 16, 20);
 
   // Renderer
   renderer = new THREE.WebGLRenderer({
@@ -309,7 +309,7 @@ function loadCampusModel() {
 
       // 5. Set optimal camera position
       const maxDim = Math.max(size.x, size.z);
-      defaultCamPos = new THREE.Vector3(maxDim * 0.9, maxDim * 0.65, maxDim * 0.95);
+      defaultCamPos = new THREE.Vector3(maxDim * 0.65, maxDim * 0.48, maxDim * 0.68);
       defaultTarget = new THREE.Vector3(0, 0, 0);
 
       camera.position.copy(defaultCamPos);
@@ -767,10 +767,6 @@ function selectBuilding(key) {
 
   activeBuildingKey = key;
 
-  document.querySelectorAll('.pill-btn').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.target === key);
-  });
-
   const box = new THREE.Box3().setFromObject(mesh);
   const center = box.getCenter(new THREE.Vector3());
   const size = box.getSize(new THREE.Vector3());
@@ -843,10 +839,6 @@ function hideBuildingDrawer() {
 
   const modeText = document.getElementById('view-mode-text');
   if (modeText) modeText.textContent = '360° INTERACTIVE VIEW';
-
-  document.querySelectorAll('.pill-btn').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.target === 'all');
-  });
 }
 
 function resetToOverview() {
@@ -876,13 +868,6 @@ function animateCameraTo(targetPos, targetLookAt, duration = 1000) {
    10. HUD & Controls Binding
    ========================================================================== */
 function setupUI() {
-  document.querySelectorAll('.pill-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.target;
-      selectBuilding(target);
-    });
-  });
-
   const drawerClose = document.getElementById('drawer-close');
   if (drawerClose) {
     drawerClose.addEventListener('click', hideBuildingDrawer);
@@ -893,84 +878,12 @@ function setupUI() {
     drawerFocusBtn.addEventListener('click', () => {
       controls.autoRotate = true;
       controls.autoRotateSpeed = 2.0;
-      const btnAuto = document.getElementById('btn-auto-rotate');
-      if (btnAuto) btnAuto.classList.add('toggle-active');
     });
   }
 
   const drawerOverviewBtn = document.getElementById('drawer-overview-btn');
   if (drawerOverviewBtn) {
     drawerOverviewBtn.addEventListener('click', resetToOverview);
-  }
-
-  const btnAutoRotate = document.getElementById('btn-auto-rotate');
-  if (btnAutoRotate) {
-    btnAutoRotate.addEventListener('click', () => {
-      controls.autoRotate = !controls.autoRotate;
-      btnAutoRotate.classList.toggle('toggle-active', controls.autoRotate);
-    });
-  }
-
-  const btnViewIso = document.getElementById('btn-view-iso');
-  if (btnViewIso) {
-    btnViewIso.addEventListener('click', () => {
-      animateCameraTo(defaultCamPos, defaultTarget, 900);
-    });
-  }
-
-  const btnViewTop = document.getElementById('btn-view-top');
-  if (btnViewTop) {
-    btnViewTop.addEventListener('click', () => {
-      const topPos = new THREE.Vector3(0, 50, 0.1);
-      animateCameraTo(topPos, defaultTarget, 900);
-    });
-  }
-
-  const btnViewFront = document.getElementById('btn-view-front');
-  if (btnViewFront) {
-    btnViewFront.addEventListener('click', () => {
-      const frontPos = new THREE.Vector3(0, 10, 40);
-      animateCameraTo(frontPos, defaultTarget, 900);
-    });
-  }
-
-  const btnReset = document.getElementById('btn-reset');
-  if (btnReset) {
-    btnReset.addEventListener('click', resetToOverview);
-  }
-
-  const btnToggleLabels = document.getElementById('btn-toggle-labels');
-  if (btnToggleLabels) {
-    btnToggleLabels.addEventListener('click', () => {
-      labelsVisible = !labelsVisible;
-      btnToggleLabels.classList.toggle('toggle-active', labelsVisible);
-      const container = document.getElementById('labels-container');
-      if (container) container.style.display = labelsVisible ? 'block' : 'none';
-      if (pinGroup) pinGroup.visible = labelsVisible;
-    });
-  }
-
-  const btnTheme = document.getElementById('btn-theme');
-  const themeBtnLabel = document.getElementById('theme-btn-label');
-  if (btnTheme) {
-    btnTheme.addEventListener('click', () => {
-      if (currentTheme === 'tech') {
-        currentTheme = 'daylight';
-        if (themeBtnLabel) themeBtnLabel.textContent = 'DAY';
-      } else if (currentTheme === 'daylight') {
-        currentTheme = 'blueprint';
-        if (themeBtnLabel) themeBtnLabel.textContent = 'BLUE';
-      } else {
-        currentTheme = 'tech';
-        if (themeBtnLabel) themeBtnLabel.textContent = 'TECH';
-      }
-      applyTheme(currentTheme);
-    });
-  }
-
-  const btnFullscreen = document.getElementById('btn-fullscreen');
-  if (btnFullscreen) {
-    btnFullscreen.addEventListener('click', toggleFullscreen);
   }
 }
 

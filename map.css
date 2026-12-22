@@ -146,75 +146,6 @@
   font-size: 0.85rem;
 }
 
-/* HUD Top Bar - Quick Jump Pills */
-.hud-top-bar {
-  position: absolute;
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
-  max-width: 95%;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.hud-top-bar::-webkit-scrollbar {
-  display: none;
-}
-
-.quick-nav-pills {
-  display: flex;
-  gap: 8px;
-  background: var(--color-hud-bg);
-  backdrop-filter: var(--glass-blur);
-  padding: 6px 10px;
-  border-radius: 30px;
-  border: 1px solid var(--color-hud-border);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-  white-space: nowrap;
-}
-
-.pill-btn {
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--color-gray);
-  font-size: 0.72rem;
-  letter-spacing: 0.05em;
-  padding: 6px 14px;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  font-family: inherit;
-}
-
-.pill-btn:hover {
-  color: var(--color-light);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.pill-btn.active {
-  background: var(--color-hud-accent);
-  color: #000;
-  font-weight: 700;
-  border-color: var(--color-hud-accent);
-  box-shadow: 0 0 12px rgba(114, 176, 29, 0.4);
-}
-
-.iedc-pill {
-  border-color: rgba(114, 176, 29, 0.6) !important;
-  color: #72B01D !important;
-  background: rgba(114, 176, 29, 0.12) !important;
-  font-weight: 700 !important;
-}
-
-.iedc-pill:hover,
-.iedc-pill.active {
-  background: #72B01D !important;
-  color: #000 !important;
-  box-shadow: 0 0 16px rgba(114, 176, 29, 0.6) !important;
-}
-
 /* HUD Left: Mode Badge */
 .hud-badge {
   position: absolute;
@@ -250,78 +181,6 @@
   0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(114, 176, 29, 0.7); }
   70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(114, 176, 29, 0); }
   100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(114, 176, 29, 0); }
-}
-
-/* HUD Bottom-Left Controls Panel */
-.hud-controls-panel {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background: var(--color-hud-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--color-hud-border);
-  border-radius: 8px;
-  padding: 12px 14px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-
-.controls-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.group-label {
-  font-size: 0.65rem;
-  color: var(--color-gray);
-  letter-spacing: 0.1em;
-}
-
-.btn-cluster {
-  display: flex;
-  gap: 6px;
-}
-
-.control-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--color-hud-border);
-  color: var(--color-light);
-  padding: 7px 10px;
-  border-radius: 4px;
-  font-family: inherit;
-  font-size: 0.72rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.control-btn:hover {
-  border-color: var(--color-hud-accent);
-  color: var(--color-hud-accent);
-  background: var(--color-hud-hover);
-}
-
-.control-btn.toggle-active {
-  border-color: var(--color-hud-accent);
-  background: rgba(114, 176, 29, 0.2);
-  color: var(--color-hud-accent);
-}
-
-.ctrl-icon {
-  width: 14px;
-  height: 14px;
-  stroke: currentColor;
-  stroke-width: 2;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 /* Interaction Hint */
@@ -586,56 +445,10 @@
 
 @media (max-width: 768px) {
   .hud-badge {
-    top: 60px;
+    top: 12px;
     left: 12px;
     padding: 6px 10px;
     font-size: 0.68rem;
-  }
-
-  .hud-top-bar {
-    top: 8px;
-    width: 96%;
-  }
-
-  .quick-nav-pills {
-    padding: 4px 8px;
-    gap: 6px;
-  }
-
-  .pill-btn {
-    padding: 5px 10px;
-    font-size: 0.66rem;
-  }
-
-  .hud-controls-panel {
-    bottom: 12px;
-    left: 12px;
-    right: 12px;
-    padding: 10px;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .controls-group {
-    gap: 4px;
-  }
-
-  .btn-cluster {
-    gap: 4px;
-  }
-
-  .control-btn {
-    padding: 6px 8px;
-    font-size: 0.65rem;
-  }
-
-  .control-btn span {
-    display: none;
-  }
-
-  .group-label {
-    display: none;
   }
 
   .building-drawer {

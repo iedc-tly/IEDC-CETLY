@@ -237,55 +237,11 @@
               <small class="field-error" id="err-name" role="alert"></small>
             </div>
 
-            <!-- Department & Roll Number -->
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label for="log-department">DEPARTMENT *</label>
-                <select id="log-department" name="department" required>
-                  <option value="" disabled selected>Select Department</option>
-                  <option value="Computer Science & Engineering">Computer Science &amp; Engg (CSE)</option>
-                  <option value="Electronics & Communication">Electronics &amp; Comm. (ECE)</option>
-                  <option value="Electrical & Electronics">Electrical &amp; Electronics (EEE)</option>
-                  <option value="Mechanical Engineering">Mechanical Engineering (ME)</option>
-                  <option value="Civil Engineering">Civil Engineering (CE)</option>
-                  <option value="Information Technology">Information Technology (IT)</option>
-                  <option value="Artificial Intelligence & Data Science">AI &amp; Data Science (AI&amp;DS)</option>
-                  <option value="Master of Computer Applications">MCA / Post-Graduate</option>
-                  <option value="Other">Other Branch / Stream</option>
-                </select>
-                <small class="field-error" id="err-dept" role="alert"></small>
-              </div>
-
-              <div class="form-group">
-                <label for="log-rollno">ROLL NO / REG NO *</label>
-                <input type="text" id="log-rollno" name="rollno" placeholder="e.g. TLY22CS042" required autocomplete="off">
-                <small class="field-error" id="err-roll" role="alert"></small>
-              </div>
-            </div>
-
-            <!-- Class & Semester -->
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label for="log-semester">SEMESTER *</label>
-                <select id="log-semester" name="semester" required>
-                  <option value="" disabled selected>Select Semester</option>
-                  <option value="S1">Semester 1 (S1)</option>
-                  <option value="S2">Semester 2 (S2)</option>
-                  <option value="S3">Semester 3 (S3)</option>
-                  <option value="S4">Semester 4 (S4)</option>
-                  <option value="S5">Semester 5 (S5)</option>
-                  <option value="S6">Semester 6 (S6)</option>
-                  <option value="S7">Semester 7 (S7)</option>
-                  <option value="S8">Semester 8 (S8)</option>
-                </select>
-                <small class="field-error" id="err-sem" role="alert"></small>
-              </div>
-
-              <div class="form-group">
-                <label for="log-class">CLASS / BATCH *</label>
-                <input type="text" id="log-class" name="class" placeholder="e.g. CSE-A or BATCH 2" required>
-                <small class="field-error" id="err-class" role="alert"></small>
-              </div>
+            <!-- Roll Number -->
+            <div class="form-group">
+              <label for="log-rollno">ROLL NO / REG NO *</label>
+              <input type="text" id="log-rollno" name="rollno" placeholder="e.g. TLY22CS042" required autocomplete="off">
+              <small class="field-error" id="err-roll" role="alert"></small>
             </div>
 
             <!-- Entry Time -->
@@ -367,16 +323,8 @@
                 <span class="receipt-val" id="receipt-name">--</span>
               </div>
               <div class="receipt-row">
-                <span class="receipt-label">DEPARTMENT</span>
-                <span class="receipt-val" id="receipt-dept">--</span>
-              </div>
-              <div class="receipt-row">
                 <span class="receipt-label">ROLL NUMBER</span>
                 <span class="receipt-val" id="receipt-roll">--</span>
-              </div>
-              <div class="receipt-row">
-                <span class="receipt-label">CLASS &amp; SEMESTER</span>
-                <span class="receipt-val" id="receipt-class">--</span>
               </div>
               <div class="receipt-row">
                 <span class="receipt-label">TIME OF ENTRY</span>
@@ -422,16 +370,14 @@
             <thead>
               <tr>
                 <th>STUDENT NAME</th>
-                <th>DEPARTMENT</th>
                 <th>ROLL NO</th>
-                <th>CLASS &amp; SEM</th>
                 <th>TIME OF ENTRY</th>
                 <th>TIME OF EXIT</th>
               </tr>
             </thead>
             <tbody id="recent-checkins-body">
               <tr>
-                <td colspan="6" class="table-empty font-mono">
+                <td colspan="4" class="table-empty font-mono">
                   // NO CHECK-INS RECORDED ON THIS DEVICE YET. ENTER YOUR FIRST LOGBOOK SESSION ABOVE.
                 </td>
               </tr>

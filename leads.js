@@ -6,7 +6,7 @@
 const LEADS_DATA = {
   "nodal-officer": {
     "id": "nodal-officer",
-    "badge": "00 // FACULTY",
+    "badge": "FACULTY",
     "name": "Dr. Umesh P",
     "role": "IEDC Nodal Officer",
     "shortRole": "Nodal Officer",
@@ -29,7 +29,7 @@ const LEADS_DATA = {
   },
   "ceo": {
     "id": "ceo",
-    "badge": "01 // EXEC",
+    "badge": "EXEC",
     "name": "Savanth S Joy",
     "role": "IEDC Student Lead",
     "shortRole": "CEO",
@@ -52,7 +52,7 @@ const LEADS_DATA = {
   },
   "coo": {
     "id": "coo",
-    "badge": "02 // EXEC",
+    "badge": "EXEC",
     "name": "Shanin Raj M",
     "role": "Operations Lead",
     "shortRole": "COO",
@@ -76,7 +76,7 @@ const LEADS_DATA = {
   },
   "tech": {
     "id": "tech",
-    "badge": "03",
+    "badge": "",
     "name": "Sreerudran P",
     "role": "Technical Lead",
     "shortRole": "CTO",
@@ -98,7 +98,7 @@ const LEADS_DATA = {
   },
   "marketing": {
     "id": "marketing",
-    "badge": "04",
+    "badge": "",
     "name": "Sabarinath R Nambiar",
     "role": "Marketing Lead",
     "shortRole": "CMO",
@@ -120,7 +120,7 @@ const LEADS_DATA = {
   },
   "finance": {
     "id": "finance",
-    "badge": "05",
+    "badge": "",
     "name": "Vaishnav Dev M",
     "role": "Finance Lead",
     "shortRole": "",
@@ -143,7 +143,7 @@ const LEADS_DATA = {
   },
   "design": {
     "id": "design",
-    "badge": "06",
+    "badge": "",
     "name": "Nihara K M",
     "role": "Design Lead",
     "shortRole": "",
@@ -165,7 +165,7 @@ const LEADS_DATA = {
   },
   "media-1": {
     "id": "media-1",
-    "badge": "07",
+    "badge": "",
     "name": "Aman M Nambiar",
     "role": "Media Lead",
     "shortRole": "",
@@ -187,7 +187,7 @@ const LEADS_DATA = {
   },
   "media-2": {
     "id": "media-2",
-    "badge": "08",
+    "badge": "",
     "name": "Sandra N",
     "role": "Media Lead",
     "shortRole": "",
@@ -209,7 +209,7 @@ const LEADS_DATA = {
   },
   "content": {
     "id": "content",
-    "badge": "09",
+    "badge": "",
     "name": "Niveditha Manoharan",
     "role": "Content Lead",
     "shortRole": "",
@@ -231,7 +231,7 @@ const LEADS_DATA = {
   },
   "community": {
     "id": "community",
-    "badge": "10",
+    "badge": "",
     "name": "Abhikshitha S S",
     "role": "Community Lead",
     "shortRole": "",
@@ -253,7 +253,7 @@ const LEADS_DATA = {
   },
   "creative": {
     "id": "creative",
-    "badge": "11",
+    "badge": "",
     "name": "Abhinav V K",
     "role": "Creative Lead",
     "shortRole": "",
@@ -373,7 +373,7 @@ function renderLeadProfile() {
   if (roleEl) roleEl.textContent = lead.role;
 
   const badgeEl = document.getElementById('lead-badge');
-  if (badgeEl) badgeEl.textContent = lead.badge;
+  if (badgeEl) badgeEl.textContent = lead.badge || (lead.role ? lead.role.toUpperCase() : '');
 
   const aboutEl = document.getElementById('lead-about');
   if (aboutEl && lead.about) {

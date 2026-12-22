@@ -103,10 +103,7 @@ function initLogbookForm() {
 
   // Inputs
   const nameInput = document.getElementById("log-name");
-  const deptInput = document.getElementById("log-department");
   const rollInput = document.getElementById("log-rollno");
-  const semesterInput = document.getElementById("log-semester");
-  const classInput = document.getElementById("log-class");
   const entryTimeInput = document.getElementById("log-entry-time");
   const hoursInput = document.getElementById("log-hours");
   const purposeInput = document.getElementById("log-purpose");
@@ -220,7 +217,7 @@ function initLogbookForm() {
   }
 
   // Clear errors on input
-  [nameInput, deptInput, rollInput, semesterInput, classInput].forEach(el => {
+  [nameInput, rollInput].forEach(el => {
     if (!el) return;
     el.addEventListener("input", () => {
       el.classList.remove("invalid");
@@ -235,27 +232,14 @@ function initLogbookForm() {
 
     let isValid = true;
     const name = nameInput.value.trim();
-    const department = deptInput.value.trim();
     const rollNo = rollInput.value.trim().toUpperCase();
-    const semester = semesterInput.value.trim();
-    const classBatch = classInput.value.trim().toUpperCase();
-    const classSemester = `${semester} ${classBatch}`.trim();
     const purpose = purposeInput ? purposeInput.value.trim() : "";
 
     if (!name) isValid = setFieldError(nameInput, "err-name", "Name is required");
     else clearFieldError(nameInput, "err-name");
 
-    if (!department) isValid = setFieldError(deptInput, "err-dept", "Please select a department");
-    else clearFieldError(deptInput, "err-dept");
-
     if (!rollNo) isValid = setFieldError(rollInput, "err-roll", "Roll number is required");
     else clearFieldError(rollInput, "err-roll");
-
-    if (!semester) isValid = setFieldError(semesterInput, "err-class", "Select semester");
-    else clearFieldError(semesterInput, "err-class");
-
-    if (!classBatch) isValid = setFieldError(classInput, "err-class", "Enter class / batch");
-    else clearFieldError(classInput, "err-class");
 
     if (!isValid) return;
 
@@ -265,9 +249,9 @@ function initLogbookForm() {
       id: "LOG-" + Date.now().toString(36).toUpperCase(),
       timestamp: new Date().toISOString(),
       name,
-      department,
+      department: "",
       rollNo,
-      classSemester,
+      classSemester: "",
       entryTime: times.entryFormatted,
       exitTime: times.exitFormatted,
       hoursStayed: times.hours,
@@ -309,9 +293,7 @@ function initLogbookForm() {
     successCard.hidden = false;
 
     document.getElementById("receipt-name").textContent = record.name;
-    document.getElementById("receipt-dept").textContent = record.department;
     document.getElementById("receipt-roll").textContent = record.rollNo;
-    document.getElementById("receipt-class").textContent = record.classSemester;
     document.getElementById("receipt-entry").textContent = record.entryTime;
     document.getElementById("receipt-exit").textContent = record.exitTime;
     document.getElementById("receipt-hours").textContent = `${record.hoursStayed} Hours`;
@@ -457,7 +439,7 @@ function renderEntriesList(entries) {
   if (entries.length === 0) {
     tableBody.innerHTML = `
       <tr>
-        <td colspan="6" class="table-empty font-mono">
+        <td colspan="4" class="table-empty font-mono">
           // NO CHECK-INS IN THE PAST 24 HOURS. ENTER YOUR LOGBOOK SESSION ABOVE.
         </td>
       </tr>
@@ -468,9 +450,7 @@ function renderEntriesList(entries) {
   tableBody.innerHTML = entries.map(item => `
     <tr>
       <td><strong>${escapeHtml(item.name)}</strong></td>
-      <td>${escapeHtml(item.department)}</td>
       <td>${escapeHtml(item.rollNo)}</td>
-      <td>${escapeHtml(item.classSemester)}</td>
       <td>${escapeHtml(item.entryTime)}</td>
       <td style="color: var(--color-green-light); font-weight: 700;">${escapeHtml(item.exitTime)} (${item.hoursStayed}h)</td>
     </tr>
