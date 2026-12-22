@@ -44,9 +44,9 @@ const LEADS_DATA = {
       "Shall be responsible for all special projects"
     ],
     "contact": {
-      "email": "ceo@iedc-cetly.org",
-      "phone": "+91 94001 23401",
-      "linkedin": "https://linkedin.com/in/savanth-s-joy",
+      "email": "savanthsjoy8078@gmail.com",
+      "phone": "+91 8078409098",
+      "linkedin": "https://www.linkedin.com/in/savanthsjoy",
       "github": "https://github.com/savanth-joy"
     }
   },
